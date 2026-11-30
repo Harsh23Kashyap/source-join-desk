@@ -1,0 +1,7 @@
+{
+  "files": {
+    "results/routes.jsonl": "a0273a964c0b61b9f78565dd00422b14419c2f6b870281741b96b3d5cbed60a8",
+    "results/collection-complete.json": "a70456fd3c1a0789459dfec8cffbb5c8e7a16531240bf6ef5ea1ed70cf65e2f0"
+  },
+  "scope": "First terminal corrected-run routes sealed before analysis; original failed run retained separately."
+}
