@@ -278,10 +278,11 @@
       `${selected.length} of ${budget} packet slots selected · ${count} of ${gold.size} attached sources. Personal review only.`;
     $("note").value = note;
     $("packet-candidates").replaceChildren();
-    for (const id of allCandidates()) {
+    for (const [position, id] of allCandidates().entries()) {
       const label = node("label", undefined, "candidate"),
         input = node("input");
       input.type = "checkbox";
+      input.id = `source-choice-${position}`;
       input.checked = selected.includes(id);
       input.disabled = !input.checked && selected.length >= budget;
       input.onchange = () => {
