@@ -1,0 +1,11 @@
+{
+  "terminal": true,
+  "questions": 1851,
+  "routes": 7404,
+  "max_document_budget": 10,
+  "target_model_calls": 0,
+  "runtime_seconds": 109.11361108300116,
+  "recorded": "2026-11-30T14:12:17.189467+00:00",
+  "routes_sha256": "46839e08d154f8df6b4f29a858a7c3f4b2d1dba3feb3d7a400588ff25f3859f1",
+  "freeze_sha256": "01784cd2a942d8aef799a5065014a7b439cdaa4d39bc99a7255230ccf2a978d6"
+}

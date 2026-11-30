@@ -1,0 +1,7 @@
+{
+  "files": {
+    "results/routes.jsonl": "46839e08d154f8df6b4f29a858a7c3f4b2d1dba3feb3d7a400588ff25f3859f1",
+    "results/collection-complete.json": "91902e9dc38b77304519c66539cd5dc5dffba8e12b67247d42b53a0000006e78"
+  },
+  "scope": "First terminal routes sealed before analysis; do not overwrite."
+}
