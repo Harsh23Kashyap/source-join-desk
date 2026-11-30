@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "questions": 1851,
+  "routes": 7404,
+  "all_route_identities_and_reasons_exact": true,
+  "scores_within_tolerance": 74040,
+  "scores_bitwise_equal": 74040,
+  "timing_equality_claimed": false,
+  "target_model_calls": 0,
+  "first_outputs_changed": false
+}
