@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="A source-discovery study inspired by LakeQuest. Inspect real retrieval routes, compare controls and export a checked evidence packet."
+    />
+    <title>Source Join Desk — find the missing source</title>
+    <link
+      rel="preload"
+      href="fonts/barlow-condensed/semibold.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="fonts/ibm-plex-sans/normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+  <style id="ui-page-styles"></style>
+</head>
+  <body>
+    <main id="ui-content">
+      <a class="skip" href="#desk-heading">Skip to the source desk</a>
+      <header>
+        <a class="brand" href="./"
+          ><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
+            <path
+              d="M3 4h9v8H3zM16 16h9v8h-9zM8 12v8h8"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            /></svg
+          >Source Join Desk</a
+        >
+        <nav aria-label="Page controls">
+          <button id="theme">Dark theme</button
+          ><button id="text-size">Larger text</button
+          ><button id="edit-open">Edit page</button
+          ><button id="source-open">View source</button>
+        </nav>
+      </header>
+      <section class="opening" aria-labelledby="title">
+        <div class="intro">
+          <p class="context">
+            Following evidence across model and dataset cards
+          </p>
+          <h1 id="title">Find the<br />missing source.</h1>
+          <p class="lead">
+            Do card links help retrieval recover a complete source bundle?
+          </p>
+          <p>
+            A small gain, with uncertainty. On the held-out multi-card
+            questions, link expansion gained
+            <strong>1.64 percentage points</strong> over entity-first retrieval.
+            The interval crosses zero.
+          </p>
+          <button id="inspect" class="primary">
+            Inspect a real retrieval path
+          </button>
+        </div>
+        <figure class="opening-map">
+          <div class="figure-top">
+            <span>A saved five-slot route</span><span>Model → dataset</span>
+          </div>
+          <svg
+            viewBox="0 0 480 330"
+            role="img"
+            aria-labelledby="map-title map-desc"
+          >
+            <title id="map-title">
+              Two source cards joined by a recorded hyperlink
+            </title>
+            <desc id="map-desc">
+              The model card is retrieved first. Its linked dataset is retrieved
+              third. Both belong to this question's attached source bundle. The
+              other three results appear in the complete route.
+            </desc>
+            <path class="map-line" d="M100 100h130v130h100" />
+            <g class="source-node">
+              <rect x="25" y="25" width="225" height="95" rx="8" />
+              <text x="45" y="55">Slot 1 · model card</text>
+              <text x="45" y="85" class="map-identity">
+                Statuo / Lyra-Gutenberg
+              </text>
+            </g>
+            <g class="source-node second">
+              <rect x="230" y="210" width="225" height="95" rx="8" />
+              <text x="250" y="240">Slot 3 · dataset card</text>
+              <text x="250" y="270" class="map-identity">
+                jondurbin / gutenberg-dpo
+              </text>
+            </g>
+            <circle class="traveler" cx="230" cy="165" r="7" />
+            <text x="250" y="166">Follow a card link</text>
+          </svg>
+          <p id="motion-caption">
+            Two attached sources inside the full five-slot route.
+          </p>
+          <div class="motion-controls">
+            <button id="play">Play path</button
+            ><button id="next-motion">Next step</button
+            ><button id="reset-motion">Reset</button>
+          </div>
+          <figcaption>
+            A post-run illustrative win versus both controls, not a
+            representative sample. This replays saved retrieval, not internal
+            reasoning.
+          </figcaption>
+        </figure>
+      </section>
+      <section class="finding" aria-label="Primary result">
+        <div>
+          <strong>+1.64 pp</strong>
+          <p>Linked coverage − entity first</p>
+        </div>
+        <div class="uncertainty">
+          <span>95% source-group interval</span
+          ><strong>−0.23 to +3.62 pp</strong>
+          <p>9 fixes · 3 losses · 353 ties</p>
+        </div>
+        <p>
+          365 held-out multi-card questions. The registered improvement
+          criterion was not met. The corrected run follows a retained
+          numerical-ordering failure; it is not independent confirmation.
+        </p>
+      </section>
+      <p id="load-status" role="status">Loading checked evidence…</p>
+      <button id="retry" hidden>Retry evidence</button>
+      <details id="desk">
+        <summary>
+          Explore the source desk
+          <span>Replay a route and build an evidence packet</span>
+        </summary>
+        <section aria-labelledby="desk-heading">
+          <h2 id="desk-heading" tabindex="-1">What did retrieval find?</h2>
+          <details id="case-browser">
+            <summary>Choose another question</summary>
+            <div class="filters">
+              <label
+                >Find a question<input
+                  type="search"
+                  id="search"
+                  placeholder="Model, dataset or question" /></label
+              ><label
+                >Family<select id="family">
+                  <option value="all">All families</option>
+                  <option value="dataset_card">Dataset card</option>
+                  <option value="dataset_hop">Dataset hop</option>
+                  <option value="model_card">Model card</option>
+                  <option value="model_dataset_card">Model + dataset</option>
+                  <option value="model_hop">Model hop</option>
+                </select></label
+              ><label
+                >Split<select id="split">
+                  <option value="all">Development + test</option>
+                  <option value="test">Held out</option>
+                  <option value="development">Development</option>
+                </select></label
+              >
+            </div>
+            <p id="case-count" role="status"></p>
+            <div id="case-list"></div>
+            <button id="more">Show 20 more</button>
+          </details>
+          <h3 id="question-heading" tabindex="-1">Selected question</h3>
+          <p id="question" class="lead"></p>
+          <p id="case-meta" class="small"></p>
+          <fieldset>
+            <legend>Retrieval policy</legend>
+            <div id="policies" class="segments">
+              <button data-policy="bm25">BM25</button
+              ><button data-policy="entity_first">Entity first</button
+              ><button data-policy="lexical_diversity">Lexical diversity</button
+              ><button data-policy="linked_coverage">Linked coverage</button>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Document budget</legend>
+            <div id="budgets" class="segments">
+              <button data-budget="1">1 slot</button
+              ><button data-budget="3">3 slots</button
+              ><button data-budget="5">5 slots</button
+              ><button data-budget="10">10 slots</button>
+            </div>
+          </fieldset>
+          <div class="replay-bar">
+            <button id="route-play">Play retrieval</button
+            ><button id="route-next">Next source</button
+            ><button id="route-reset">Reset route</button>
+            <p id="route-status" role="status"></p>
+          </div>
+          <div class="desk-grid">
+            <section aria-labelledby="route-heading">
+              <h3 id="route-heading">Retrieved cards</h3>
+              <p class="small">
+                Document order is saved from the experiment. A card link is a
+                retrieval cue, not verified support for an answer.
+              </p>
+              <ol id="route-list" class="route-list"></ol>
+            </section>
+            <section class="bundle" aria-labelledby="bundle-heading">
+              <h3 id="bundle-heading">Attached source bundle</h3>
+              <p class="small">
+                Evaluation annotation, hidden from the retrieval policy. It may
+                include unnecessary cards or miss valid alternatives.
+              </p>
+              <ul id="bundle-list"></ul>
+              <p id="coverage" role="status"></p>
+            </section>
+          </div>
+          <details id="packet-panel">
+            <summary>Build your evidence packet</summary>
+            <p>
+              Choose from this case’s saved candidates, within the document
+              budget. Your selection does not change the study. A checked local
+              CLI can replay the original route.
+            </p>
+            <p id="storage-status" role="status"></p>
+            <div id="packet-candidates"></div>
+            <label
+              >Your note<textarea
+                id="note"
+                maxlength="1600"
+                rows="3"
+                placeholder="What would you check before using these sources?"
+              ></textarea>
+            </label>
+            <div class="actions">
+              <button id="use-route">Use this saved route</button
+              ><button id="save">Save packet locally</button
+              ><button id="clear">Clear selection</button
+              ><button id="undo" hidden>Undo clear</button>
+            </div>
+            <p id="packet-status" role="status"></p>
+            <div class="actions">
+              <button id="export" class="primary" disabled>
+                Export checked JSON</button
+              ><button id="markdown" disabled>Export Markdown</button>
+            </div>
+            <div class="code-line">
+              <code id="packet-command"
+                >python3 packet.py check source-join-packet.json --replay</code
+              ><button data-copy="packet-command">Copy command</button>
+            </div>
+          </details>
+        </section>
+      </details>
+      <details id="results">
+        <summary>
+          See the study results
+          <span>Controls, budgets and the retained correction</span>
+        </summary>
+        <h2>A small gain is not a reliable gain.</h2>
+        <p>
+          The primary result uses the 365 held-out multi-card questions. Linked
+          coverage recovers 267 complete bundles, entity-first 261 and lexical
+          diversity 264. Both paired intervals cross zero.
+        </p>
+        <div
+          id="primary-chart"
+          class="bar-chart"
+          role="img"
+          aria-label="Complete recovery at five documents: BM25 64.93 percent; entity-first 71.51; lexical diversity 72.33; linked coverage 73.15."
+        ></div>
+        <div
+          class="table-region"
+          role="region"
+          aria-label="Primary complete-bundle recovery"
+          tabindex="0"
+        >
+          <table>
+            <caption>
+              Complete recovery at five document slots
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Policy</th>
+                <th scope="col">Complete / 365</th>
+                <th scope="col">Rate</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">BM25</th>
+                <td>237</td>
+                <td>64.93%</td>
+              </tr>
+              <tr>
+                <th scope="row">Entity first</th>
+                <td>261</td>
+                <td>71.51%</td>
+              </tr>
+              <tr>
+                <th scope="row">Lexical diversity</th>
+                <td>264</td>
+                <td>72.33%</td>
+              </tr>
+              <tr>
+                <th scope="row">Linked coverage</th>
+                <td>267</td>
+                <td>73.15%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>What changes with the budget?</h3>
+        <label
+          >Source family<select id="chart-family">
+            <option value="all">All test questions</option>
+            <option value="dataset_card">Dataset card</option>
+            <option value="dataset_hop">Dataset hop</option>
+            <option value="model_card">Model card</option>
+            <option value="model_dataset_card">Model + dataset</option>
+            <option value="model_hop">Model hop</option>
+          </select></label
+        >
+        <p class="small">
+          Secondary diagnostics include single-card questions. They do not
+          replace the multi-card primary result. Equivalent values appear in the
+          table.
+        </p>
+        <div id="budget-chart"></div>
+        <div id="budget-table"></div>
+        <details>
+          <summary>Methods, first failure and limits</summary>
+          <p>
+            All 1,851 raw AI/ML questions and 2,394 cards are retained. A local
+            source-connected split gives 370 development and 1,481 test
+            questions. Four fixed policies use the same corpus and document
+            budgets. No answer generation or target-model calls occurred.
+            Complete attached-bundle recovery does not establish answer
+            correctness, minimal evidence or entailment.
+          </p>
+          <p>
+            The first run failed cross-process replay because numerical ties
+            could reorder. Its inputs and outputs remain intact. A committed
+            amendment fixed accumulation and tie ordering before recollection.
+            The corrected run was independently reconstructed and freshly
+            replayed, including all 74,040 numerical scores. It follows an
+            inspected first result and is not independent confirmatory evidence.
+          </p>
+          <p>
+            This public raw snapshot differs from the paper and release-manifest
+            cohorts. Official development files were unavailable after a
+            server-side access-check error. This is a bounded source-discovery
+            adaptation, not the official benchmark or a reproduction of the
+            trained agent baselines. Human usability has not been measured.
+          </p>
+          <p>
+            <a href="https://arxiv.org/abs/2607.12310v3">LakeQuest paper</a> ·
+            <a
+              href="https://github.com/michael0402/LakeQuest/tree/eee3d39878605261037719044293d8619a3e0b17"
+              >Pinned participant artifact</a
+            >
+            ·
+            <a href="https://github.com/Harsh23Kashyap/source-join-desk"
+              >Code, protocol and results</a
+            >
+          </p>
+        </details>
+      </details>
+      <details>
+        <summary>Use it on a new local question</summary>
+        <p>
+          The local command retrieves from the same frozen cards. New questions
+          have no attached-bundle oracle, answer or quality score.
+        </p>
+        <div class="code-line">
+          <code id="query-command"
+            >python3 packet.py query 'Which dataset does
+            Statuo/Lyra-Gutenberg-12b-EXL2-8bpw reference?' --budget 3</code
+          ><button data-copy="query-command">Copy command</button>
+        </div>
+        <p>
+          Fetch the pinned inputs using the repository instructions first. The
+          website makes no fresh model requests and does not upload personal
+          notes.
+        </p>
+      </details>
+      <footer>
+        <p>
+          Built by Harsh Kashyap ·
+          <a href="mailto:harsh.kashyap2001@gmail.com">Get in touch</a>
+        </p>
+        <p class="small">
+          Independent research application. Source-linked excerpts describe the
+          frozen snapshot, not current repository terms.
+        </p>
+      </footer>
+    </main>
+    <dialog id="source-dialog" aria-labelledby="source-title">
+      <div class="dialog-top">
+        <h2 id="source-title">Source card</h2>
+        <button id="source-close">Close source</button>
+      </div>
+      <p id="source-kind"></p>
+      <blockquote id="source-excerpt"></blockquote>
+      <p class="small">
+        Bounded excerpt from the frozen source card. Full text is available
+        through the pinned input archive.
+      </p>
+      <p id="source-sha" class="small"></p>
+      <a id="source-link" href="https://huggingface.co/"
+        >Open source repository</a
+      >
+    </dialog>
+    <!--EDITOR-->
+  </body>
+</html>

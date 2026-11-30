@@ -1,0 +1,6 @@
+{
+  "scope": "Post-run illustration only; does not change experiment or selection. Not representative.",
+  "rule": "Minimum SHA256(question_id) among held-out multi-card cases complete under linked coverage but incomplete under entity-first at five documents.",
+  "eligible": 9,
+  "chosen": "236f51d7869378844c2ead68d551e13870241ecb90738f8a79e8a3b184479bb1"
+}

@@ -1,0 +1,6 @@
+{
+  "scope": "Post-run illustrative win versus both controls, not representative or a scientific selection change. Initial entity-only illustration selection retained separately.",
+  "rule": "Minimum SHA256(question_id) among held-out multi-card cases complete under linked coverage but incomplete under both entity-first and lexical-diversity at five documents.",
+  "eligible": 2,
+  "chosen": "682809c0c853c95c2a8c9b87b54f3f7995f0073b28cfe4a710955380c562352e"
+}

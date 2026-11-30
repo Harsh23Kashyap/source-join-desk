@@ -1,0 +1,9 @@
+{
+  "archive_sha256": "a796ab7b03c83c4c569e2826704862d1207043e2e2e34134a94fbe499fdca4a8",
+  "declared_identities": 4539,
+  "raw_identities": 2394,
+  "exact_intersection": 266,
+  "indexed_missing_raw": 4273,
+  "raw_outside_index": 2128,
+  "scope": "Exact typed identity join only; not semantic evidence coverage or hidden-corpus completeness."
+}

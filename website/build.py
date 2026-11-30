@@ -4,6 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 import shutil
+import re
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import packet
@@ -37,7 +38,7 @@ def project():
         index.append({key: question[key] for key in ('id', 'question', 'family', 'split', 'group')} |
                      {'source_count': len(question['bundle_ids'])})
     write(DATA / 'index.json.gz', index)
-    selection = json.loads((ROOT / 'analysis/illustration-selection.json').read_text())
+    selection = json.loads((ROOT / 'data/illustration-selection.json').read_text())
     summary = json.loads((packet.STUDY / 'results/summary.json').read_text())
     validation = json.loads((packet.STUDY / 'results/validation.json').read_text())
     write(DATA / 'overview.json', {'study_sha256': study_hash, 'summary': summary,
@@ -62,6 +63,8 @@ def release():
     for asset in ('app.js', 'style.css'):
         version = hashlib.sha256((target / asset).read_bytes()).hexdigest()[:16]
         page = page.replace(asset + '"', asset + '?v=' + version + '"')
+    page = re.sub(r'<link[^>]*href="style\.css(?:\?[^"]*)?"[^>]*>', '', page)
+    page = page.replace('<style id="ui-page-styles"></style>', '<style id="ui-page-styles">' + (target / 'style.css').read_text() + '</style>')
     (target / 'index.html').write_text(page)
     (target / '.nojekyll').touch()
 
