@@ -1,0 +1,33 @@
+{
+  "repository": "michael0402/LakeQuest",
+  "commit": "eee3d39878605261037719044293d8619a3e0b17",
+  "archive_sha256": "a796ab7b03c83c4c569e2826704862d1207043e2e2e34134a94fbe499fdca4a8",
+  "files": [
+    {
+      "path": "raw_lake_snapshot/lakes/aiml/cards/dataset_card_questions-openrouter-concurrent-extra_verified_layer2.jsonl",
+      "sha256": "aea218f4d20f82c5a1d16f0cf5b3318c44f9ca18d6f939656a24bbaf9a997ce2",
+      "rows": 771
+    },
+    {
+      "path": "raw_lake_snapshot/lakes/aiml/cards/dataset_hop_questions-openrouter-concurrent-extra_verified_layer2.jsonl",
+      "sha256": "3c207f6a6d1d02e2315e0aa0186bf824442741d78d38a5a35f6643f9c71cab65",
+      "rows": 98
+    },
+    {
+      "path": "raw_lake_snapshot/lakes/aiml/cards/model_card_questions-openrouter-concurrent-extra_verified_layer2.jsonl",
+      "sha256": "ebadc24675d8c97b445a0eae440575ee0741fe9043e8706a5a324f1db40b3c6c",
+      "rows": 614
+    },
+    {
+      "path": "raw_lake_snapshot/lakes/aiml/cards/model_dataset_card_questions-openrouter-concurrent-extra_verified_layer2.jsonl",
+      "sha256": "436191ad77c9d6077b449bc353950e13841aa028bf8f9f8b15e57c93d520baab",
+      "rows": 127
+    },
+    {
+      "path": "raw_lake_snapshot/lakes/aiml/cards/model_hop_questions-openrouter-concurrent-extra_verified_layer2.jsonl",
+      "sha256": "d0ba142480a40699fdd2a95f29c0645c56c81fd622c523ed473d03194e9f90d7",
+      "rows": 241
+    }
+  ],
+  "scope": "Public raw AI/ML snapshot; not official validation/test or the paper cohort."
+}

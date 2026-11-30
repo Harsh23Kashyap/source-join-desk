@@ -1,0 +1,15 @@
+{
+  "passed": false,
+  "scope": "First run retained but not validated/reproducible across processes",
+  "first_freeze_commit": "ca33ae9",
+  "first_collection_commit": "7eaf808",
+  "failed_question": "1d2b9da4e25e871a2efb578eef4917179748a5d70bf1c17c87b56c0b27a1f201",
+  "failed_policy": "bm25",
+  "independent_route_validation_failed": true,
+  "fresh_route_reproduction_failed": true,
+  "cause": "Unordered query-term set accumulation and unrounded ranking keys can reorder numerically tied scores.",
+  "summary_sha256": "e92336fe8a827ea2b189df79a386b97d2ca65c95e60d2a16002e2e33d3ec70d7",
+  "preliminary_primary_pp": 1.643835616438356,
+  "promoted_finding": false,
+  "amendment": "experiments/deterministic-v2/PROTOCOL.md"
+}
