@@ -1,0 +1,22 @@
+{
+  "python": "3.14.7",
+  "numpy": "2.3.5",
+  "files": {
+    ".gitignore": "8d2c9e0c5ecc5cbc70c99a4f7dd9e654c3bd1023062d43adea859249325753d0",
+    "PROTOCOL.md": "d21925b4758f825591c0a02ed38a844b5cf74ac1d22ab8757d4090137343bc03",
+    "DATA_ADAPTATION.md": "b3335197e3ca0946eb409ff5fb048a7da13e2d75c79cf4d52e994d987f42513d",
+    "requirements.lock.txt": "7bd6b8946940b79948c548c8048e545684b91c8edc9444d8dfc0c8f76a97c0a7",
+    "scripts/prepare.py": "bffefb01ce15f6d5624ff89a24fd8db2a3f82128b90278794f50a47c361e8951",
+    "retrieval.py": "c714fc03be2d1906ba5553fac7da5fa03e2b31fb2034adca497ef8afcdbeba11",
+    "metrics.py": "9e238158c5b5984afb7e3be266a00a6d41dbb210deda0f53475bf987278cace0",
+    "run.py": "a1eca160e60a6a41a3afb70a2514b3d33a0f936a140dc62ad5777d82d3bd1a9d",
+    "analyze.py": "935a8e4be7547a3aecf0522ae53dba5ca4a46852ec72a18b67182a26c86d0d53",
+    "data/cards.json": "8ac9dcd5c339229cbcc6aff2af8994a94893f79e06b35f8b6483565b4e6e74c5",
+    "data/questions.json": "bb23ccffc628270f3176b17d2dce55724543ad135d53ab01a64bd5d5eb7291a6",
+    "data/source-manifest.json": "85a4cc2208c95329cb30dea409583d14ff62fee5d1d3c46c121b1f57ff63c2c1",
+    "data/preflight.json": "10b66afdd89010309afb68e4e51cd5a74ce94e73852a33b02612aad815279bce",
+    "tests/test_metrics.py": "ad612d873b904ba6d68adf519215cf406db03b3e29b1aee90332662eec2e5f04",
+    "tests/test_retrieval.py": "22aa278d27b9a11438036f3b9a7f0b0bed954fe2c3f84f0dd85f485996432e0f"
+  },
+  "scope": "Frozen before any natural retrieval scoring. Upstream raw/source-schema counts were inspected; no model calls planned."
+}

@@ -1,0 +1,10 @@
+analysis/
+papers/
+sources/
+.venv/
+__pycache__/
+*.pyc
+/dist/
+website/qa/
+data/cards.json
+data/questions.json

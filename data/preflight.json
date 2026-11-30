@@ -1,0 +1,12 @@
+{
+  "questions": 1851,
+  "cards": 2394,
+  "source_groups": 1708,
+  "split_questions": {
+    "development": 370,
+    "test": 1481
+  },
+  "multi_card_questions": 466,
+  "largest_component_cards": 22,
+  "retrieval_scoring_started": false
+}
