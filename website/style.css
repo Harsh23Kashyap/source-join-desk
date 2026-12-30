@@ -833,3 +833,13 @@ legend {
   width: 28px;
   border-top-width: 4px;
 }
+
+@media (max-width: 600px) {
+  #ui-toolbar {
+    position: static !important;
+    inset: auto !important;
+    width: fit-content !important;
+    max-width: calc(100vw - 40px) !important;
+    margin: 20px 20px 20px auto !important;
+  }
+}

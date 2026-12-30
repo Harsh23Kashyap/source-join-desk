@@ -55,7 +55,7 @@ def release():
     if target.exists():
         shutil.rmtree(target)
     target.mkdir()
-    for name in ('index.html', 'style.css', 'app.js', '404.html'):
+    for name in ('index.html', 'style.css', 'app.js', '404.html', 'favicon.svg'):
         shutil.copy2(ROOT / 'website' / name, target / name)
     for name in ('data', 'fonts'):
         shutil.copytree(ROOT / 'website' / name, target / name)

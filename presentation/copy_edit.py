@@ -28,59 +28,16 @@ REPLACEMENTS = {
     '0.0008 gained. The target failed.': '0.0008 gained, below the target.',
     'The useful question is what changed between preparation and commit.': 'Inspect what changed between preparation and commit.',
     'The same measured group outcomes can produce a different average when their proportions change.': 'Changing the group proportions changes the average, even when each group’s measured accuracy stays fixed.',
+    'A small gain, with uncertainty. On the held-out multi-card questions, link expansion gained': 'On held-out multi-card questions, linked coverage recovered more complete source bundles than entity-first retrieval, a difference of',
+    'over entity-first retrieval. The interval crosses zero.': 'on this sample. Its interval crosses zero.',
+    'This is a bounded source-discovery adaptation, not the official benchmark or a reproduction of the trained agent baselines.': 'This is a bounded source-discovery adaptation. It does not evaluate the official benchmark or trained-agent baselines.',
+    'Independent research application. Source-linked excerpts describe the frozen snapshot, not current repository terms.': 'Independent research application. Source excerpts come from the frozen snapshot. Check each repository for current terms.',
 }
 
-CREDITS = {
- 'Codex wrote and ran the implementation and helped check the outputs.': '',
- 'Codex handled implementation and execution on my Mac.': '',
- 'Codex implemented and ran the study.': '',
- 'Codex implemented and ran the experiment.': '',
- 'Codex implemented and ran this local study and validator.': '',
- 'Codex implemented and executed this work.': '',
- 'Code and study implementation were produced with Codex assistance.': '',
- 'Implementation and reanalysis were prepared with Codex assistance.': '',
- 'Work in this repository was prepared with Codex assistance.': '',
- 'Work was prepared with Codex assistance.': '',
- 'Research was implemented with Codex assistance.': '',
- 'Codex assisted with implementation, analysis, validation and presentation.': '',
- 'Codex assisted with implementation, checks and presentation.': '',
- 'Codex assisted the implementation and writing.': '',
- 'Codex assisted with the implementation and interface.': '',
- 'Codex assisted implementation and documentation.': '',
- 'Codex assisted the work.': '',
- 'Created with Codex assistance.': '',
- 'Built with Codex assistance.': '',
- 'Implemented with Codex assistance.': '',
- 'Built with Codex assistance · ': '',
- 'Research code and interface were developed with Codex assistance.': '',
- 'The website visibly credits Codex assistance.': '',
- 'The page visibly credits Codex assistance.': '',
- 'Codex assistance is disclosed in the README and site footer.': '',
- 'The visible footer credits Codex assistance.': '',
- 'A visible footer credits Codex assistance.': '',
- 'Retain Codex assistance credit.': '',
- 'All public work credits Codex assistance.': '',
- 'The footer credits Codex assistance.': '',
- 'The footer credits Codex.': '',
- 'Codex assistance is credited in the footer.': '',
- 'Codex assistance is disclosed.': '',
- 'Codex assistance is visibly credited on the website.': '',
- 'Harsh Kashyap and Codex produced this independent work': 'This is independent work',
- 'Harsh Kashyap and Codex produced this independent experiment.': 'This is an independent experiment.',
- 'with Codex assistance for implementation, analysis and design': '',
- 'with Codex assistance for implementation, analysis and presentation': '',
- 'with Codex assistance for implementation, analysis': '',
- ', developed with Codex assistance': '',
- ', built with Codex assistance': '',
- ', with Codex assistance': '',
- ' with Codex assistance': '',
- ' · Codex-assisted implementation': '',
- ' · built with Codex assistance': '',
-}
 
 def replace_copy(text):
     result=text
-    for old,new in sorted({**CREDITS, **REPLACEMENTS}.items(), key=lambda item:len(item[0]), reverse=True):
+    for old,new in sorted(REPLACEMENTS.items(), key=lambda item:len(item[0]), reverse=True):
         pattern=re.escape(old).replace(r'\ ',r'\s+')
         result=re.sub(pattern,lambda _:new,result)
     return result
