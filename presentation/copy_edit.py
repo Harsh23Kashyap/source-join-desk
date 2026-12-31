@@ -4,6 +4,7 @@ from html.parser import HTMLParser
 import argparse, hashlib, json, re
 
 REPLACEMENTS = {
+    'Do card links help retrieval recover a complete source bundle?': 'Can links between cards help recover every source a question needs within a five-document budget?',
     'What it set out to do.': 'Research question.',
     'Method in plain terms.': 'Method.',
     'What this application can establish': 'What the results show',
