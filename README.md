@@ -1,6 +1,6 @@
 # Source Join Desk
 
-A source-discovery adaptation inspired by [LakeQuest](https://arxiv.org/abs/2607.12310v3), with a saved-route inspector and checked local evidence packets.
+A source-retrieval study inspired by [LakeQuest](https://arxiv.org/abs/2607.12310v3). The browser tool shows the saved retrieval routes and exports evidence packets that you can verify locally.
 
 [Open the desk](https://harsh23kashyap.github.io/source-join-desk/) · [Findings](FINDINGS.md) · [Corrected protocol](experiments/deterministic-v2/PROTOCOL.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
 
@@ -24,8 +24,7 @@ python3 -m venv .venv
 Run the corrected policy tests from their own directory so imports resolve to the corrected implementation:
 
 ```sh
-cd experiments/deterministic-v2
-../../.venv/bin/python -m unittest discover -s tests
+(cd experiments/deterministic-v2 && ../../.venv/bin/python -m unittest discover -s tests)
 ```
 
 From the repository root, assemble the existing checked browser projections and serve them:
@@ -35,7 +34,7 @@ From the repository root, assemble the existing checked browser projections and 
 python3 -m http.server 4408 --directory dist
 ```
 
-## A practical local retrieval tool
+## Check an exported packet or run a local query
 
 The website replays saved routes and exports a personal selection from saved candidates. Verify its JSON packet, then optionally recompute the frozen route:
 
