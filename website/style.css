@@ -858,3 +858,11 @@ legend {
     margin: 20px 20px 20px auto !important;
   }
 }
+
+.phone-map-number, .phone-map-key { display: none; }
+@media (max-width: 48rem) {
+  .opening-map svg text { display: none; }
+  .opening-map svg .phone-map-number { display: block; font-size: 42px; font-weight: 650; }
+  .phone-map-key { display: grid; gap: 0.625rem; list-style: none; margin: 0; padding: 0; font-size: 0.875rem; }
+  .phone-map-key li { display: grid; gap: 0.125rem; overflow-wrap: anywhere; }
+}
