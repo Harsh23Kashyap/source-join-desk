@@ -465,47 +465,46 @@
     region.setAttribute("aria-label", "Secondary recovery by budget");
     region.append(table);
     $("budget-table").replaceChildren(region);
-    const ns = "http://www.w3.org/2000/svg",
-      svg = document.createElementNS(ns, "svg");
-    svg.setAttribute("viewBox", "0 0 700 310");
-    svg.setAttribute("role", "img");
-    svg.setAttribute(
-      "aria-label",
-      `Complete-bundle recovery versus document budget for ${family.replaceAll("_", " ")}. Values in the following table.`,
-    );
-    const colors = [
-      "var(--muted)",
-      "var(--caution)",
-      "var(--ink)",
-      "var(--action)",
-    ];
-    Object.keys(names).forEach((id, i) => {
-      const points = [1, 3, 5, 10].map((n, j) => {
-        const r = rows.find((r) => r.policy === id && r.budget === n);
-        return `${65 + j * 190},${250 - (r?.complete || 0) * 200}`;
+    const colors = ["var(--muted)", "var(--caution)", "var(--ink)", "var(--action)"];
+    const budgets = [1, 3, 5, 10];
+    function recoveryPlot(compact) {
+      const ns = "http://www.w3.org/2000/svg";
+      const svg = document.createElementNS(ns, "svg");
+      const width = compact ? 280 : 700;
+      const left = compact ? 44 : 65;
+      const last = compact ? 259 : 635;
+      const x = (index) => left + index * (last - left) / 3;
+      svg.setAttribute("viewBox", `0 0 ${width} 310`);
+      svg.setAttribute("class", compact ? "compact" : "wide");
+      svg.setAttribute("role", "img");
+      svg.setAttribute(
+        "aria-label",
+        `Complete-bundle recovery versus document budget for ${family.replaceAll("_", " ")}. Values in the following table.`,
+      );
+      function add(tag, attrs, text) {
+        const element = document.createElementNS(ns, tag);
+        for (const [key, value] of Object.entries(attrs))
+          element.setAttribute(key, value);
+        if (text !== undefined) element.textContent = text;
+        svg.append(element);
+      }
+      Object.keys(names).forEach((id, i) => {
+        const points = budgets.map((budget, j) => {
+          const row = rows.find((r) => r.policy === id && r.budget === budget);
+          return `${x(j)},${250 - (row?.complete || 0) * 200}`;
+        });
+        const attrs = { points: points.join(" "), fill: "none", stroke: colors[i], "stroke-width": "3" };
+        if (i < 3) attrs["stroke-dasharray"] = ["3 5", "10 5", "2 4"][i];
+        add("polyline", attrs);
       });
-      const line = document.createElementNS(ns, "polyline");
-      line.setAttribute("points", points.join(" "));
-      line.setAttribute("fill", "none");
-      line.setAttribute("stroke", colors[i]);
-      line.setAttribute("stroke-width", "3");
-      if (i < 3)
-        line.setAttribute("stroke-dasharray", ["3 5", "10 5", "2 4"][i]);
-      svg.append(line);
-    });
-    [1, 3, 5, 10].forEach((n, j) => {
-      const t = document.createElementNS(ns, "text");
-      t.setAttribute("x", String(65 + j * 190));
-      t.setAttribute("y", "285");
-      t.textContent = n + " slots";
-      svg.append(t);
-    });
-    for (const n of [0, 50, 100]) {
-      const t = document.createElementNS(ns, "text");
-      t.setAttribute("x", "5");
-      t.setAttribute("y", String(255 - n * 2));
-      t.textContent = n + "%";
-      svg.append(t);
+      budgets.forEach((budget, i) => {
+        add("text", { x: x(i), y: 278, "text-anchor": "middle" }, compact ? String(budget) : `${budget} slots`);
+      });
+      if (compact)
+        add("text", { x: (left + last) / 2, y: 303, "text-anchor": "middle" }, "Document slots");
+      for (const n of [0, 50, 100])
+        add("text", { x: 4, y: 255 - n * 2 }, `${n}%`);
+      return svg;
     }
     const legend = node("ul", undefined, "chart-legend");
     Object.keys(names).forEach((id, i) => {
@@ -517,7 +516,7 @@
       item.append(mark, node("span", names[id]));
       legend.append(item);
     });
-    $("budget-chart").replaceChildren(svg, legend);
+    $("budget-chart").replaceChildren(recoveryPlot(false), recoveryPlot(true), legend);
   }
   function bind() {
     $("retry").onclick = () =>

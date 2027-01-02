@@ -538,6 +538,21 @@ thead th {
 #budget-chart {
   margin: 32px 0;
 }
+#budget-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+#budget-chart text {
+  fill: var(--ink);
+  font-size: 16px;
+}
+#budget-chart .compact { display: none; }
+@media (max-width: 760px) {
+  #budget-chart .wide { display: none; }
+  #budget-chart .compact { display: block; max-width: 28rem; margin-inline: auto; }
+  #budget-chart .compact text { font-size: 14px; }
+}
 footer {
   padding: 48px 0 32px;
 }
